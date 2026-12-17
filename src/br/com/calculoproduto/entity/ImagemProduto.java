@@ -18,9 +18,9 @@ public class ImagemProduto implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	@Id 
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="idImagemProduto")
-	private Long idImagemProduto;
+	private Integer idImagemProduto;
 	
 	private byte[] imagem;
 	
@@ -28,11 +28,11 @@ public class ImagemProduto implements Serializable {
 	@JoinColumn(name="idProduto")
 	private Produto produto;
 
-	public Long getIdImagemProduto() {
+	public Integer getIdImagemProduto() {
 		return idImagemProduto;
 	}
 
-	public void setIdImagemProduto(Long idImagemProduto) {
+	public void setIdImagemProduto(Integer idImagemProduto) {
 		this.idImagemProduto = idImagemProduto;
 	}
 

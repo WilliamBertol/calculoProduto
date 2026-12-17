@@ -15,17 +15,17 @@ public class Autenticacao implements Serializable {
 
 	
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="idAutenticacao")
-	private Long idAutenticacao;
+	private Integer idAutenticacao;
 	
 	private String senha;
 
-	public Long getIdAutenticacao() {
+	public Integer getIdAutenticacao() {
 		return idAutenticacao;
 	}
 
-	public void setIdAutenticacao(Long idAutenticacao) {
+	public void setIdAutenticacao(Integer idAutenticacao) {
 		this.idAutenticacao = idAutenticacao;
 	}
 

@@ -88,9 +88,9 @@ public class ProdutoEAO {
 		sql.append(" 	INNER JOIN Fornecedor F ON F.IDFORNECEDOR = P.IDFORNECEDOR ");
 		
 		if (filter != null && !filter.isEmpty() && !filter.isBlank()) {
-			sql.append(" WHERE P.descricao ILIKE '%" + filter.toString() + "%' ");
-			sql.append(" 	OR F.nome ILIKE '%" + filter.toString() + "%' ");
-			sql.append(" 	OR CAST(P.CODIGO AS TEXT) ILIKE '%" + filter.toString() + "%' ");
+			sql.append(" WHERE P.descricao LIKE '%" + filter.toString() + "%' ");
+			sql.append(" 	OR F.nome LIKE '%" + filter.toString() + "%' ");
+			sql.append(" 	OR CAST(P.CODIGO AS TEXT) LIKE '%" + filter.toString() + "%' ");
 		}
 		
 		sql.append(" LIMIT :limit ");

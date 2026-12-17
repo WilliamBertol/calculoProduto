@@ -59,7 +59,7 @@ public class AutenticacaoController implements Initializable {
 				labelMensagem.setAlignment(Pos.CENTER);
 			}
 		} else {
-			labelMensagem.setText("Não foi informado a senha.");
+			labelMensagem.setText("NÃ£o foi informado a senha.");
 			labelMensagem.setBackground(new Background(new BackgroundFill(Color.RED, new CornerRadii(5.0), new Insets(-5.0))));
 			labelMensagem.setAlignment(Pos.CENTER);
 		}

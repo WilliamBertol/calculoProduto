@@ -15,7 +15,7 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
                <children>
-                  <SplitPane dividerPositions="0.07981927710843373" layoutX="248.0" layoutY="77.0" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <SplitPane dividerPositions="0.0783132530120482" layoutX="248.0" layoutY="77.0" orientation="VERTICAL" prefHeight="200.0" prefWidth="160.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <items>
                       <AnchorPane fx:id="idAnchorMenu" minHeight="0.0" minWidth="0.0" prefHeight="32.0" prefWidth="796.0">
                            <children>
@@ -28,12 +28,12 @@
                                     <Font name="Calibri Bold Italic" size="28.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="btnSair" layoutX="1277.0" layoutY="13.0" mnemonicParsing="false" onAction="#logout" prefHeight="25.0" prefWidth="50.0" text="Sair" />
-                              <Button fx:id="btnAlterarSenha" layoutX="1164.0" layoutY="13.0" mnemonicParsing="false" onAction="#alterarSenha" text="Alterar Senha" />
+                              <Button fx:id="btnSair" layoutX="1277.0" layoutY="13.0" mnemonicParsing="false" onAction="#logout" prefHeight="25.0" prefWidth="50.0" text="Sair" AnchorPane.rightAnchor="19.0" />
+                              <Button fx:id="btnAlterarSenha" layoutX="1164.0" layoutY="13.0" mnemonicParsing="false" onAction="#alterarSenha" text="Alterar Senha" AnchorPane.rightAnchor="89.0" />
                            </children></AnchorPane>
                       <AnchorPane fx:id="idAnchorConteudo" minHeight="0.0" minWidth="0.0" prefHeight="643.0" prefWidth="1020.0">
                            <children>
-                              <TableView fx:id="listProduto" layoutX="14.0" layoutY="40.0" onMouseClicked="#editarProdutoCliqueDuplo" prefHeight="563.0" prefWidth="1346.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                              <TableView fx:id="listProduto" layoutX="14.0" layoutY="40.0" onMouseClicked="#editarProdutoCliqueDuplo" prefHeight="563.0" prefWidth="1346.0" AnchorPane.bottomAnchor="45.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                 <columns>
                                   <TableColumn fx:id="clmCodigo" prefWidth="108.0" text="Código" />
                                   <TableColumn fx:id="clmDescricao" prefWidth="231.0" text="Descrição" />
@@ -48,7 +48,7 @@
                                     <TableColumn fx:id="clmPorcentagem" prefWidth="101.0" text="Porcentagem" />
                                 </columns>
                               </TableView>
-                              <AnchorPane layoutX="6.0" layoutY="573.0" prefHeight="45.0" prefWidth="1346.0">
+                              <AnchorPane layoutX="6.0" layoutY="573.0" prefHeight="45.0" prefWidth="1346.0" AnchorPane.bottomAnchor="-10.0" AnchorPane.leftAnchor="6.0" AnchorPane.rightAnchor="-6.0">
                                  <children>
                                     <Button fx:id="btnPageEsquerda" layoutX="467.0" layoutY="2.0" mnemonicParsing="false" onAction="#buscarProdutosRetrocederPaginacao" text="&lt;" />
                                     <Button fx:id="btnPageDireita" layoutX="688.0" layoutY="2.0" mnemonicParsing="false" onAction="#buscarProdutosAvancarPaginacao" text="&gt;" />

@@ -17,9 +17,9 @@ public class Fornecedor implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	@Column(name="idFornecedor")
-	private Long idFornecedor;
+	private Integer idFornecedor;
 	
 	private Long codigo;
 	
@@ -34,11 +34,11 @@ public class Fornecedor implements Serializable {
 	private String inscricaoEstadual;
 
 	
-	public Long getIdFornecedor() {
+	public Integer getIdFornecedor() {
 		return idFornecedor;
 	}
 
-	public void setIdFornecedor(Long idFornecedor) {
+	public void setIdFornecedor(Integer idFornecedor) {
 		this.idFornecedor = idFornecedor;
 	}
 

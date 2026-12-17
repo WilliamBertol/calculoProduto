@@ -58,7 +58,7 @@ public class AlterarSenhaController implements Initializable {
 				labelMensagem.setAlignment(Pos.CENTER);
 			}
 		} else {
-			labelMensagem.setText("Não foram informado todos os campos.");
+			labelMensagem.setText("NÃ£o foram informado todos os campos.");
 			labelMensagem.setBackground(new Background(new BackgroundFill(Color.RED, new CornerRadii(5.0), new Insets(-5.0))));
 			labelMensagem.setAlignment(Pos.CENTER);
 		}

@@ -10,7 +10,7 @@ public class ValidadorFornecedor {
 		String cnpj = fornecedor.getCnpj();
 		
 		if (ObjectUtil.isStringPreenchida(cnpj) && cnpj.length() != 14) {
-			throw new RuntimeException("Cnpj deve ter 14 números. Números digitados: " + cnpj.length());
+			throw new RuntimeException("Cnpj deve ter 14 nÃºmeros. NÃºmeros digitados: " + cnpj.length());
 		}
 	}
 	
@@ -20,7 +20,7 @@ public class ValidadorFornecedor {
 			Fornecedor fornecedorBanco = eao.findByCodigo(fornecedor.getCodigo());
 			
 			if (fornecedorBanco != null) {
-				throw new RuntimeException("O código já foi cadastrado!");
+				throw new RuntimeException("O cÃ³digo jÃ¡ foi cadastrado!");
 			}
 		}
 	}

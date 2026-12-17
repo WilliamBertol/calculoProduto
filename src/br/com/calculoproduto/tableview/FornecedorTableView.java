@@ -23,7 +23,7 @@ public class FornecedorTableView {
 	private SimpleStringProperty inscricaoEstadual;
 
 	public FornecedorTableView(Fornecedor fornecedor) {
-		this.idFornecedor = new SimpleLongProperty(fornecedor.getIdFornecedor());
+		this.idFornecedor = new SimpleLongProperty((long) fornecedor.getIdFornecedor().intValue());
 		if (fornecedor.getCodigo() != null) {
 			this.codigo = new SimpleLongProperty(fornecedor.getCodigo());
 		}

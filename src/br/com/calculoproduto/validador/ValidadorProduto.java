@@ -7,11 +7,11 @@ public class ValidadorProduto {
 
 	public void validarCamposObrigatorios(Produto produto) {
 		if (produto == null) {
-			throw new RuntimeException("N„o foi informado Produto.");
+			throw new RuntimeException("N√£o foi informado Produto.");
 		}
 		
 		if (produto.getFornecedor() == null) {
-			throw new RuntimeException("N„o foi informado Fornecedor.");
+			throw new RuntimeException("N√£o foi informado Fornecedor.");
 		}
 	}
 	
@@ -21,7 +21,7 @@ public class ValidadorProduto {
 			Produto produtoBanco = eao.findByCodigo(produto.getCodigo());
 			
 			if (produtoBanco != null) {
-				throw new RuntimeException("O cÛdigo j· foi cadastrado!");
+				throw new RuntimeException("O c√≥digo j√° foi cadastrado!");
 			}
 		}
 	}

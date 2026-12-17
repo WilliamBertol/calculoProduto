@@ -1,0 +1,7 @@
+target/
+.idea/
+.run/
+calculoProduto.db
+calculoProduto.db-journal
+*.db-wal
+*.db-shm

@@ -80,7 +80,7 @@ public class ImagemProdutoEAO {
 	}
 	
 	@SuppressWarnings("unchecked")
-	public List<ImagemProduto> buscarImagemPaginado(Long idProduto, int limit, int offSet) {
+	public List<ImagemProduto> buscarImagemPaginado(Integer idProduto, int limit, int offSet) {
 			
 		List<ImagemProduto> imagens = new ArrayList<>();
 		
@@ -96,7 +96,7 @@ public class ImagemProdutoEAO {
 		sql.append(" OFFSET(:offSet - 1) * :limit ");
 		
 		Query q = session.createSQLQuery(sql.toString()).addEntity(ImagemProduto.class);
-		q.setLong("idProduto", idProduto);
+		q.setLong("idProduto", idProduto.intValue());
 		q.setLong("limit", limit);
 		q.setLong("offSet", offSet); 
 		q.setLong("limit", limit);

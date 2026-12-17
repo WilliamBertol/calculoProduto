@@ -9,7 +9,7 @@ public class ImagemProdutoService {
 
 	private ImagemProdutoEAO eao = new ImagemProdutoEAO();
 	
-	public List<ImagemProduto> buscarImagemPaginado(Long idProduto, int limit, int offSet) {
+	public List<ImagemProduto> buscarImagemPaginado(Integer idProduto, int limit, int offSet) {
 		return eao.buscarImagemPaginado(idProduto, limit, offSet);
 	}
 }

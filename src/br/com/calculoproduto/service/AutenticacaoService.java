@@ -50,7 +50,7 @@ public class AutenticacaoService {
 				alterarSenha(novaSenha, confirmarNovaSenha, autenticacao);
 				
 			} else {
-				throw new RuntimeException("Senha antiga n„o est· correta.");
+				throw new RuntimeException("Senha antiga n√£o est√° correta.");
 			}
 		} catch (Exception e) {
 			throw new RuntimeException(e.getMessage());
@@ -77,7 +77,7 @@ public class AutenticacaoService {
 				throw new RuntimeException(e.getMessage());
 			}
 		} else {
-			throw new RuntimeException("Nova Senha e Confirmar Nova Senha est„o diferentes.");
+			throw new RuntimeException("Nova Senha e Confirmar Nova Senha est√£o diferentes.");
 		}
 	}
 

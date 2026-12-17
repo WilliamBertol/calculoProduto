@@ -49,8 +49,8 @@ public class FornecedorEAO {
 		sql.append(" select * from Fornecedor ");
 		
 		if (filtro != null && !filtro.isEmpty() && !filtro.isBlank()) {
-			sql.append(" WHERE nome ILIKE '%" + filtro.toString() + "%' ");
-			sql.append(" 	OR CAST(CODIGO AS TEXT) ILIKE '%" + filtro.toString() + "%' ");
+			sql.append(" WHERE nome LIKE '%" + filtro.toString() + "%' ");
+			sql.append(" 	OR CAST(CODIGO AS TEXT) LIKE '%" + filtro.toString() + "%' ");
 		}
 		
 		sql.append(" LIMIT :limit OFFSET(:offSet - 1) * :limit ");
@@ -90,8 +90,8 @@ public class FornecedorEAO {
 		sql.append(" SELECT * FROM Fornecedor ");
 		
 		if (filter != null && !filter.isEmpty() && !filter.isBlank()) {
-			sql.append(" WHERE NOME ILIKE '%" + filter.toString() + "%' ");
-			sql.append(" 	OR CAST(CODIGO AS TEXT) ILIKE '%" + filter.toString() + "%' ");
+			sql.append(" WHERE NOME LIKE '%" + filter.toString() + "%' ");
+			sql.append(" 	OR CAST(CODIGO AS TEXT) LIKE '%" + filter.toString() + "%' ");
 		}
 		
 		sql.append(" LIMIT :limit ");

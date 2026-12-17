@@ -51,7 +51,7 @@ public class ProdutoTableView {
 	private SimpleDoubleProperty porcentagem;
 	
 	public ProdutoTableView(Produto produto) {
-		this.idProduto = new SimpleLongProperty(produto.getIdProduto());
+		this.idProduto = new SimpleLongProperty((long) produto.getIdProduto().intValue());
 		this.codigo = new SimpleStringProperty(produto.getCodigo());
 		this.descricao = new SimpleStringProperty(produto.getDescricao());
 		this.teor = new SimpleDoubleProperty(produto.getTeor().doubleValue());
@@ -66,7 +66,7 @@ public class ProdutoTableView {
 	}
 	
 	public ProdutoTableView(Produto produto, CalculoProdutoBean bean) {
-		this.idProduto = new SimpleLongProperty(produto.getIdProduto());
+		this.idProduto = new SimpleLongProperty((long) produto.getIdProduto().intValue());
 		if (produto.getCodigo() != null) {
 			this.codigo = new SimpleStringProperty(produto.getCodigo());
 		}

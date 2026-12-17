@@ -5,6 +5,7 @@ import java.util.ArrayList;
 
 import org.hibernate.Session;
 
+import br.com.calculoproduto.eao.InicialSistemaEAO;
 import br.com.calculoproduto.entity.HibernateUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -32,6 +33,8 @@ public class Main extends Application {
 	
 	private void initMainStage() {
 		try {
+			new InicialSistemaEAO().criarTabelasSistema();
+			
 			AmbienteSystem ambienteSystem = new AmbienteSystem();
 			
 			FXMLLoader fxmlLoaderListagemProduto = new FXMLLoader();
