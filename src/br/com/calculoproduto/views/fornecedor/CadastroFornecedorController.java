@@ -121,7 +121,7 @@ public class CadastroFornecedorController implements Initializable {
 			FornecedorService service = new FornecedorService();
 			service.salvarFornecedor(fornecedor);
 			
-			labelMensagem.setText("Fornecedor gravado com sucesso!");
+			labelMensagem.setText("Fornecedor salvo com sucesso!");
 			labelMensagem.setBackground(new Background(new BackgroundFill(Color.GREENYELLOW, new CornerRadii(5.0), new Insets(-5.0))));
 		} catch (Exception e) {
 			labelMensagem.setText(e.getMessage());

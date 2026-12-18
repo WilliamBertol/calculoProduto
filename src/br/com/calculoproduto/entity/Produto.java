@@ -46,7 +46,7 @@ public class Produto implements Serializable {
 	
 	private BigDecimal solta;
 	
-	private BigDecimal precoJa;
+	private BigDecimal fat;
 	
 	@ManyToOne(targetEntity=Fornecedor.class)
 	@JoinColumn(name="idFornecedor")
@@ -137,12 +137,12 @@ public class Produto implements Serializable {
 		this.solta = solta;
 	}
 
-	public BigDecimal getPrecoJa() {
-		return precoJa;
+	public BigDecimal getFat() {
+		return fat;
 	}
 
-	public void setPrecoJa(BigDecimal precoJa) {
-		this.precoJa = precoJa;
+	public void setFat(BigDecimal fat) {
+		this.fat = fat;
 	}
 
 	public Fornecedor getFornecedor() {

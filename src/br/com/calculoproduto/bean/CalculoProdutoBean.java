@@ -16,6 +16,10 @@ public class CalculoProdutoBean {
 	
 	private BigDecimal custoGrama;
 	
+	private BigDecimal vtG;
+	
+	private BigDecimal sugestao;
+	
 	private BigDecimal fat;
 	
 	private BigDecimal porcentagem;
@@ -66,6 +70,22 @@ public class CalculoProdutoBean {
 
 	public void setCustoGrama(BigDecimal custoGrama) {
 		this.custoGrama = custoGrama;
+	}
+
+	public BigDecimal getVtG() {
+		return vtG;
+	}
+
+	public void setVtG(BigDecimal vtG) {
+		this.vtG = vtG;
+	}
+
+	public BigDecimal getSugestao() {
+		return sugestao;
+	}
+
+	public void setSugestao(BigDecimal sugestao) {
+		this.sugestao = sugestao;
 	}
 
 	public BigDecimal getFat() {

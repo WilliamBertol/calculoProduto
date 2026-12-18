@@ -27,7 +27,7 @@
             <VBox alignment="CENTER" mouseTransparent="true" spacing="2.0" StackPane.alignment="CENTER">
                <children>
                   <Label fx:id="labelNomePage" maxWidth="-Infinity" styleClass="tituloListagem" text="Cadastro de Produto" />
-                  <Label fx:id="labelMensagem" maxWidth="1.7976931348623157E308" minHeight="24.0" textAlignment="CENTER" wrapText="true" />
+                  <Label fx:id="labelMensagem" maxWidth="-Infinity" minHeight="24.0" textAlignment="CENTER" wrapText="true" />
                </children>
             </VBox>
          </children>
@@ -44,7 +44,7 @@
                      <content>
                         <VBox spacing="18.0">
                            <padding>
-                              <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+                              <Insets bottom="24.0" left="100.0" right="100.0" top="24.0" />
                            </padding>
                            <children>
                               <GridPane hgap="16.0" vgap="12.0">
@@ -57,67 +57,67 @@
                                  <children>
                                     <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                        <children>
-                                          <Label text="Código:" styleClass="rotuloCampo" />
+                                          <Label text="Código" styleClass="rotuloCampo" />
                                           <TextField fx:id="codigo" maxWidth="1.7976931348623157E308" promptText="Código" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="0">
                                        <children>
-                                          <Label text="Descrição:" styleClass="rotuloCampo" />
+                                          <Label text="Descrição" styleClass="rotuloCampo" />
                                           <TextField fx:id="descricao" maxWidth="1.7976931348623157E308" promptText="Descrição" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                        <children>
-                                          <Label text="Teor:" styleClass="rotuloCampo" />
+                                          <Label text="Teor" styleClass="rotuloCampo" />
                                           <TextField fx:id="teor" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Teor" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                        <children>
-                                          <Label text="Kilo:" styleClass="rotuloCampo" />
+                                          <Label text="Kilo" styleClass="rotuloCampo" />
                                           <TextField fx:id="kilo" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Kilo" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                        <children>
-                                          <Label text="Custo Banho:" styleClass="rotuloCampo" />
+                                          <Label text="Custo Banho" styleClass="rotuloCampo" />
                                           <TextField fx:id="custoBanho" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Custo Banho" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
                                        <children>
-                                          <Label text="Preço Metal:" styleClass="rotuloCampo" />
+                                          <Label text="Preço Metal" styleClass="rotuloCampo" />
                                           <TextField fx:id="pesoMetal" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Preço Metal" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
                                        <children>
-                                          <Label text="Peso:" styleClass="rotuloCampo" />
+                                          <Label text="Peso" styleClass="rotuloCampo" />
                                           <TextField fx:id="peso" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Peso" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                        <children>
-                                          <Label text="Acessórios:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="acessorios" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Acessórios" />
+                                          <Label text="Custo Peças" styleClass="rotuloCampo" />
+                                          <TextField fx:id="acessorios" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Custo Peças" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                                        <children>
-                                          <Label text="Solta:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="solta" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Solta" />
+                                          <Label text="Solta/Acessórios" styleClass="rotuloCampo" />
+                                          <TextField fx:id="solta" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Solta/Acessórios" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
                                        <children>
-                                          <Label text="Preço J.A.:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="custoJA" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Preço J.A." />
+                                          <Label text="Fat" styleClass="rotuloCampo" />
+                                          <TextField fx:id="fat" maxWidth="1.7976931348623157E308" onAction="#calculoProduto" onInputMethodTextChanged="#calculoProduto" promptText="Fat" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
                                        <children>
-                                          <Label text="Fornecedor:" styleClass="rotuloCampo" />
+                                          <Label text="Fornecedor" styleClass="rotuloCampo" />
                                           <HBox alignment="CENTER_LEFT" spacing="10.0">
                                              <children>
                                                 <ImageView fx:id="imgAdiconarFornecedor" fitHeight="34.0" fitWidth="46.0" onMouseClicked="#selecionarFornecedor" pickOnBounds="true" preserveRatio="true">
@@ -132,7 +132,7 @@
                                     </VBox>
                                     <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="3">
                                        <children>
-                                          <Label text="Imagens:" styleClass="rotuloCampo" />
+                                          <Label text="Imagens" styleClass="rotuloCampo" />
                                           <HBox alignment="CENTER_LEFT" spacing="10.0">
                                              <children>
                                                 <ImageView fx:id="imgAdiconarImg" fitHeight="34.0" fitWidth="46.0" onMouseClicked="#adicionarImagem" pickOnBounds="true" preserveRatio="true">
@@ -148,64 +148,85 @@
                                  </children>
                               </GridPane>
                               <Label text="Resultados do cálculo" styleClass="tituloSecao" />
-                              <GridPane hgap="16.0" vgap="12.0">
-                                 <columnConstraints>
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
-                                 </columnConstraints>
+                              <VBox spacing="12.0">
                                  <children>
-                                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <GridPane hgap="16.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                                       </columnConstraints>
                                        <children>
-                                          <Label text="Custo do Metal:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtCustoMetal" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Custo Metal" styleClass="txtCalculo" />
+                                          <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Custo do Metal" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtCustoMetal" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Custo Metal" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Valor Bruto" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtBruto" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Bruto" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Metal" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtMetal" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Metal" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Banho" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtBanho" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Banho" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="4" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Sugestão" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtSugestao" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Sugestão" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
                                        </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    </GridPane>
+                                    <GridPane hgap="16.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                          <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                                       </columnConstraints>
                                        <children>
-                                          <Label text="Valor Bruto:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtBruto" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Bruto" styleClass="txtCalculo" />
+                                          <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Total de Custo" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtTotalCusto" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Total Custo" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Custo da Grama" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtCustoGrama" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Custo Grama" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="VT. G" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtVtG" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="VT. G" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                             <children>
+                                                <Label text="Porcentagem" styleClass="rotuloCampo" />
+                                                <TextField fx:id="txtPorcentagem" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Porcentagem" styleClass="txtCalculo" />
+                                             </children>
+                                          </VBox>
                                        </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                                       <children>
-                                          <Label text="Metal:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtMetal" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Metal" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
-                                       <children>
-                                          <Label text="Banho:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtBanho" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Banho" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                                       <children>
-                                          <Label text="Total de Custo:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtTotalCusto" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Total Custo" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                       <children>
-                                          <Label text="Custo da Grama:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtCustoGrama" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Custo Grama" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
-                                       <children>
-                                          <Label text="Fat:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtFat" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Fat" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
-                                       <children>
-                                          <Label text="Porcentagem:" styleClass="rotuloCampo" />
-                                          <TextField fx:id="txtPorcentagem" alignment="CENTER" editable="false" maxWidth="1.7976931348623157E308" promptText="Porcentagem" styleClass="txtCalculo" />
-                                       </children>
-                                    </VBox>
+                                    </GridPane>
                                  </children>
-                              </GridPane>
+                              </VBox>
                               <HBox alignment="CENTER_RIGHT" spacing="12.0">
                                  <children>
                                     <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#salvarProduto" styleClass="botaoPrimario" text="Salvar" />
@@ -256,10 +277,10 @@
                         </GridPane>
                         <HBox alignment="CENTER" spacing="8.0">
                            <children>
-                              <Label text="Itens por página:" />
+                              <Label text="Itens por página" />
                               <TextField fx:id="pageQuantidadePorPagina" prefWidth="70.0" text="3" onAction="#buscarImagemPaginado" onInputMethodTextChanged="#buscarImagemPaginado" />
                               <Button fx:id="btnPageEsquerda" mnemonicParsing="false" onAction="#buscarImagemRetrocederPaginacao" styleClass="botaoPaginacao" text="&lt;" />
-                              <Label text="Página:" />
+                              <Label text="Página" />
                               <TextField fx:id="pageNumeroPagina" prefWidth="60.0" text="1" onAction="#buscarImagemPaginado" onInputMethodTextChanged="#buscarImagemPaginado" />
                               <Button fx:id="btnPageDireita" mnemonicParsing="false" onAction="#buscarImagemAvancarPaginacao" styleClass="botaoPaginacao" text="&gt;" />
                            </children>

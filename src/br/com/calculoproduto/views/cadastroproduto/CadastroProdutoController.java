@@ -77,7 +77,7 @@ public class CadastroProdutoController implements Initializable {
 	@FXML
 	private TextField solta;
 	@FXML
-	private TextField custoJA;
+	private TextField fat;
 	@FXML
 	private TextField txtCustoMetal;
 	@FXML
@@ -91,7 +91,9 @@ public class CadastroProdutoController implements Initializable {
 	@FXML 
 	private TextField txtCustoGrama;
 	@FXML 
-	private TextField txtFat;
+	private TextField txtVtG;
+	@FXML 
+	private TextField txtSugestao;
 	@FXML 
 	private TextField txtPorcentagem;
 	@FXML
@@ -152,7 +154,7 @@ public class CadastroProdutoController implements Initializable {
 		configurarCalculoAoPerderFoco(peso);
 		configurarCalculoAoPerderFoco(acessorios);
 		configurarCalculoAoPerderFoco(solta);
-		configurarCalculoAoPerderFoco(custoJA);
+		configurarCalculoAoPerderFoco(fat);
 	}
 
 	private void configurarCalculoAoPerderFoco(TextField campo) {
@@ -195,7 +197,7 @@ public class CadastroProdutoController implements Initializable {
 			calculoProduto();
 			buscarImagemPaginado();
 			
-			labelMensagem.setText("Produto gravado com sucesso!");
+			labelMensagem.setText("Produto salvo com sucesso!");
 			labelMensagem.setBackground(new Background(new BackgroundFill(Color.GREENYELLOW, new CornerRadii(5.0), new Insets(-5.0))));
 		} else {
 			labelMensagem.setText(messageErro);
@@ -291,8 +293,10 @@ public class CadastroProdutoController implements Initializable {
 			produto.setSolta(new BigDecimal(solta.getText().replaceAll(",", ".")));
 		}
 		
-		if (ObjectUtil.isStringPreenchida(custoJA.getText())) {
-			produto.setPrecoJa(new BigDecimal(custoJA.getText().replaceAll(",", ".")));
+		if (ObjectUtil.isStringPreenchida(fat.getText())) {
+			produto.setFat(new BigDecimal(fat.getText().replaceAll(",", ".")));
+		} else {
+			produto.setFat(null);
 		}
 		
 		if (fornecedor != null) {
@@ -313,7 +317,7 @@ public class CadastroProdutoController implements Initializable {
 		this.peso.setText("");
 		this.acessorios.setText("");
 		this.solta.setText("");
-		this.custoJA.setText("");
+		this.fat.setText("");
 		this.fornecedor = null;
 		this.labelFornecedor.setText("");
 		this.imagens = new ArrayList<File>();
@@ -371,8 +375,12 @@ public class CadastroProdutoController implements Initializable {
 			this.txtCustoGrama.setText(calculoProduto.getCustoGrama().setScale(2, RoundingMode.HALF_EVEN).toString().replace(".", ","));
 		}
 
-		if (calculoProduto.getFat() != null) {
-			this.txtFat.setText(calculoProduto.getFat().setScale(2, RoundingMode.HALF_EVEN).toString().replace(".", ","));
+		if (calculoProduto.getVtG() != null) {
+			this.txtVtG.setText(calculoProduto.getVtG().setScale(2, RoundingMode.HALF_EVEN).toString().replace(".", ","));
+		}
+
+		if (calculoProduto.getSugestao() != null) {
+			this.txtSugestao.setText(calculoProduto.getSugestao().setScale(2, RoundingMode.HALF_EVEN).toString().replace(".", ","));
 		}
 
 		if (calculoProduto.getPorcentagem() != null) {
@@ -387,7 +395,8 @@ public class CadastroProdutoController implements Initializable {
 		this.txtTotalCusto.setText("");
 		this.txtBanho.setText("");
 		this.txtCustoGrama.setText("");
-		this.txtFat.setText("");
+		this.txtVtG.setText("");
+		this.txtSugestao.setText("");
 		this.txtPorcentagem.setText("");
 	}
 
@@ -401,35 +410,37 @@ public class CadastroProdutoController implements Initializable {
 		}
 		
 		if (produto.getTeor() != null) {
-			this.teor.setText(produto.getTeor().toString());
+			this.teor.setText(ObjectUtil.formatarDecimal(produto.getTeor()));
 		}
 		
 		if (produto.getKilo() != null) {
-			this.kilo.setText(produto.getKilo().toString());
+			this.kilo.setText(ObjectUtil.formatarDecimal(produto.getKilo()));
 		}
 		
 		if (produto.getCustoBanho() != null) {
-			this.custoBanho.setText(produto.getCustoBanho().toString());
+			this.custoBanho.setText(ObjectUtil.formatarDecimal(produto.getCustoBanho()));
 		}	
 		
 		if (produto.getPrecoMetal() != null) {
-			this.pesoMetal.setText(produto.getPrecoMetal().toString());
+			this.pesoMetal.setText(ObjectUtil.formatarDecimal(produto.getPrecoMetal()));
 		}
 		
 		if (produto.getPeso() != null) {
-			this.peso.setText(produto.getPeso().toString());
+			this.peso.setText(ObjectUtil.formatarDecimal(produto.getPeso()));
 		}	
 		
 		if (produto.getAcessorio() != null) {
-			this.acessorios.setText(produto.getAcessorio().toString());
+			this.acessorios.setText(ObjectUtil.formatarDecimal(produto.getAcessorio()));
 		}	
 		
 		if (produto.getSolta() != null) {
-			this.solta.setText(produto.getSolta().toString());
+			this.solta.setText(ObjectUtil.formatarDecimal(produto.getSolta()));
 		}
 		
-		if (produto.getPrecoJa() != null) {
-			this.custoJA.setText(produto.getPrecoJa().toString());
+		if (produto.getFat() != null) {
+			this.fat.setText(ObjectUtil.formatarDecimal(produto.getFat()));
+		} else {
+			this.fat.setText("");
 		}
 		
 		if (produto.getFornecedor() != null) {

@@ -30,8 +30,6 @@ public class ProdutoTableView {
 	
 	private SimpleDoubleProperty solta;
 	
-	private SimpleDoubleProperty custoJa;
-	
 	private SimpleStringProperty nomeFornecedor;
 	
 	private SimpleDoubleProperty custoMetal;
@@ -61,7 +59,6 @@ public class ProdutoTableView {
 		this.peso = new SimpleDoubleProperty(produto.getPeso().doubleValue());
 		this.acessorio = new SimpleDoubleProperty(produto.getAcessorio().doubleValue());
 		this.solta = new SimpleDoubleProperty(produto.getSolta().doubleValue());
-		this.custoJa = new SimpleDoubleProperty(produto.getPrecoJa().doubleValue());
 		this.nomeFornecedor = new SimpleStringProperty(produto.getFornecedor().getNome());
 	}
 	
@@ -101,10 +98,6 @@ public class ProdutoTableView {
 		
 		if (produto.getSolta() != null) {
 			this.solta = new SimpleDoubleProperty(produto.getSolta().doubleValue());
-		}
-		
-		if (produto.getPrecoJa() != null) {
-			this.custoJa = new SimpleDoubleProperty(produto.getPrecoJa().doubleValue());
 		}
 		
 		if (produto.getFornecedor() != null) {
@@ -226,14 +219,6 @@ public class ProdutoTableView {
 
 	public void setSolta(SimpleDoubleProperty solta) {
 		this.solta = solta;
-	}
-
-	public SimpleDoubleProperty getCustoJa() {
-		return custoJa;
-	}
-
-	public void setCustoJa(SimpleDoubleProperty custoJa) {
-		this.custoJa = custoJa;
 	}
 
 	public String getNomeFornecedor() {

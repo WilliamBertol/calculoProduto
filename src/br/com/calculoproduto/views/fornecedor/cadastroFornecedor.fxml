@@ -25,7 +25,7 @@
                   <VBox alignment="CENTER" mouseTransparent="true" spacing="2.0" StackPane.alignment="CENTER">
                      <children>
                         <Label fx:id="labelNomePage" maxWidth="-Infinity" styleClass="tituloListagem" text="Cadastro de Fornecedor" />
-                        <Label fx:id="labelMensagem" maxWidth="1.7976931348623157E308" minHeight="24.0" textAlignment="CENTER" wrapText="true" />
+                        <Label fx:id="labelMensagem" maxWidth="-Infinity" minHeight="24.0" textAlignment="CENTER" wrapText="true" />
                      </children>
                   </VBox>
                </children>
@@ -50,37 +50,37 @@
                            <children>
                               <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
                                  <children>
-                                    <Label text="Código:" styleClass="rotuloCampo" />
+                                    <Label text="Código" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtCodigo" maxWidth="1.7976931348623157E308" promptText="Código" />
                                  </children>
                               </VBox>
                               <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                  <children>
-                                    <Label text="Nome:" styleClass="rotuloCampo" />
+                                    <Label text="Nome" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtNome" maxWidth="1.7976931348623157E308" promptText="Nome" />
                                  </children>
                               </VBox>
                               <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
                                  <children>
-                                    <Label text="Endereço:" styleClass="rotuloCampo" />
+                                    <Label text="Endereço" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtEndereco" maxWidth="1.7976931348623157E308" promptText="Endereço" />
                                  </children>
                               </VBox>
                               <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
                                  <children>
-                                    <Label text="Cidade:" styleClass="rotuloCampo" />
+                                    <Label text="Cidade" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtCidade" maxWidth="1.7976931348623157E308" promptText="Cidade" />
                                  </children>
                               </VBox>
                               <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                                  <children>
-                                    <Label text="CNPJ:" styleClass="rotuloCampo" />
+                                    <Label text="CNPJ" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtCnpj" maxWidth="1.7976931348623157E308" onAction="#mascaraCnpj" onKeyReleased="#mascaraCnpj" promptText="CNPJ" />
                                  </children>
                               </VBox>
                               <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                  <children>
-                                    <Label text="Inscrição Estadual:" styleClass="rotuloCampo" />
+                                    <Label text="Inscrição Estadual" styleClass="rotuloCampo" />
                                     <TextField fx:id="txtInscricaoEstadual" maxWidth="1.7976931348623157E308" promptText="Inscrição Estadual" />
                                  </children>
                               </VBox>

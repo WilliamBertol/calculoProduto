@@ -27,6 +27,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -63,21 +64,21 @@ public class ListagemProdutoController implements Initializable {
 	@FXML 
 	private TableColumn<ProdutoTableView, SimpleStringProperty> clmFornecedor;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmCustoMetal;
+	private TableColumn<ProdutoTableView, Double> clmCustoMetal;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmValorBruto;
+	private TableColumn<ProdutoTableView, Double> clmValorBruto;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmValorMetal;
+	private TableColumn<ProdutoTableView, Double> clmValorMetal;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmBanho;
+	private TableColumn<ProdutoTableView, Double> clmBanho;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmTotalCusto;
+	private TableColumn<ProdutoTableView, Double> clmTotalCusto;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmCustoGrama;
+	private TableColumn<ProdutoTableView, Double> clmCustoGrama;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmFat;
+	private TableColumn<ProdutoTableView, Double> clmFat;
 	@FXML 
-	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmPorcentagem;
+	private TableColumn<ProdutoTableView, Double> clmPorcentagem;
 	@FXML 
 	private Button btnRemover;
 	@FXML
@@ -328,14 +329,38 @@ public class ListagemProdutoController implements Initializable {
 		clmCodigo.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleLongProperty>("codigo"));
 		clmDescricao.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleStringProperty>("descricao"));
 		clmFornecedor.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleStringProperty>("nomeFornecedor"));
-		clmCustoMetal.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("custoMetal"));
-		clmValorBruto.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("bruto"));
-		clmValorMetal.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("valorMetal"));
-		clmBanho.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("banho"));
-		clmTotalCusto.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("totalCusto"));
-		clmCustoGrama.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("custoGrama"));
-		clmFat.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("fat"));
-		clmPorcentagem.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, SimpleDoubleProperty>("porcentagem"));
+		clmCustoMetal.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("custoMetal"));
+		clmValorBruto.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("bruto"));
+		clmValorMetal.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("valorMetal"));
+		clmBanho.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("banho"));
+		clmTotalCusto.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("totalCusto"));
+		clmCustoGrama.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("custoGrama"));
+		clmFat.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("fat"));
+		clmPorcentagem.setCellValueFactory(new PropertyValueFactory<ProdutoTableView, Double>("porcentagem"));
+
+		configurarColunaDecimal(clmCustoMetal);
+		configurarColunaDecimal(clmValorBruto);
+		configurarColunaDecimal(clmValorMetal);
+		configurarColunaDecimal(clmBanho);
+		configurarColunaDecimal(clmTotalCusto);
+		configurarColunaDecimal(clmCustoGrama);
+		configurarColunaDecimal(clmFat);
+		configurarColunaDecimal(clmPorcentagem);
+	}
+
+	private void configurarColunaDecimal(TableColumn<ProdutoTableView, Double> coluna) {
+		coluna.setCellFactory(col -> new TableCell<ProdutoTableView, Double>() {
+			@Override
+			protected void updateItem(Double item, boolean empty) {
+				super.updateItem(item, empty);
+
+				if (empty || item == null) {
+					setText(null);
+				} else {
+					setText(String.format(java.util.Locale.ROOT, "%.2f", item).replace('.', ','));
+				}
+			}
+		});
 	}
 
 }

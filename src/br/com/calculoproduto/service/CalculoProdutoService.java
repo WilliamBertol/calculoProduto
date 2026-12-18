@@ -57,17 +57,26 @@ public class CalculoProdutoService {
 			bean.setCustoGrama(custoGrama);
 		}
 		
-		if (produto.getPrecoJa() != null && produto.getPeso() != null) {
-			BigDecimal multiply = produto.getPrecoJa().multiply(produto.getPeso());
-			BigDecimal fat = multiply.divide(new BigDecimal(1.5), 2, RoundingMode.HALF_UP);
-			
-			bean.setFat(fat);
+		if (produto.getFat() != null) {
+			bean.setFat(produto.getFat());
 		}
 		
-		if (produto.getPrecoJa() != null && bean.getCustoGrama() != null) {
-			BigDecimal subtract = produto.getPrecoJa().subtract(bean.getCustoGrama());
-			BigDecimal custo = subtract.divide(produto.getPrecoJa(), 5, RoundingMode.HALF_UP);
-			BigDecimal porcentagem = custo.multiply(new BigDecimal(100));
+		if (produto.getFat() != null && produto.getPeso() != null) {
+			BigDecimal vtG = produto.getFat().divide(produto.getPeso(), 10, RoundingMode.HALF_UP);
+			bean.setVtG(vtG);
+		}
+		
+		if (bean.getTotalCusto() != null) {
+			BigDecimal sugestao = bean.getTotalCusto().divide(new BigDecimal("1.2"), 10, RoundingMode.HALF_UP);
+			bean.setSugestao(sugestao);
+		}
+		
+		if (produto.getFat() != null && bean.getTotalCusto() != null
+				&& bean.getTotalCusto().compareTo(BigDecimal.ZERO) != 0) {
+			// Segue a fórmula da linha 3: (Fat / (Total Custo / 1,2)) * 100 - 100
+			BigDecimal fator = produto.getFat().multiply(new BigDecimal("1.2"));
+			BigDecimal custo = fator.divide(bean.getTotalCusto(), 5, RoundingMode.HALF_UP);
+			BigDecimal porcentagem = custo.multiply(new BigDecimal(100)).subtract(new BigDecimal(100));
 			
 			bean.setPorcentagem(porcentagem);
 		}
