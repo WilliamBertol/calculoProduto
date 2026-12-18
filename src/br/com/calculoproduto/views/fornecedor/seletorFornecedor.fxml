@@ -28,7 +28,7 @@
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="barraRodape">
                <TextField fx:id="txtFiltroFornecedor" maxWidth="1.7976931348623157E308" onInputMethodTextChanged="#buscarFornecedorPaginado" onKeyPressed="#buscarFornecedorPaginado" onKeyReleased="#buscarFornecedorPaginado" onKeyTyped="#buscarFornecedorPaginado" promptText="Filtrar fornecedor" HBox.hgrow="ALWAYS" />
                <Label text="Itens por página:" />
-               <TextField fx:id="pageQuantidadePorPagina" prefWidth="70.0" text="10" onAction="#buscarFornecedorPaginado" onInputMethodTextChanged="#buscarFornecedorPaginado" />
+               <TextField fx:id="pageQuantidadePorPagina" prefWidth="70.0" text="20" onAction="#buscarFornecedorPaginado" onInputMethodTextChanged="#buscarFornecedorPaginado" />
                <Button fx:id="btnPageEsquerda" mnemonicParsing="false" onAction="#buscarFornecedorRetrocederPaginacao" styleClass="botaoPaginacao" text="&lt;" />
                <Label text="Página:" />
                <TextField fx:id="pageNumeroPagina" prefWidth="60.0" text="1" onAction="#buscarFornecedorPaginado" onInputMethodTextChanged="#buscarFornecedorPaginado" />

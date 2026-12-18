@@ -37,7 +37,7 @@ public class SeletorFornecedorController implements Initializable  {
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
 		pageNumeroPagina.setText(String.valueOf(1));
-		pageQuantidadePorPagina.setText(String.valueOf(10));
+		pageQuantidadePorPagina.setText(String.valueOf(20));
 		buscarFornecedorPaginado();
 	}
 	
