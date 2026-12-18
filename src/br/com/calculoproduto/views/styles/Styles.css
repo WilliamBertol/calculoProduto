@@ -1,16 +1,91 @@
-#idAnchorConteudo {
+.root {
+	-fx-font-family: "Segoe UI", "Verdana", sans-serif;
+	-fx-font-size: 13px;
+}
+
+#idAnchorConteudo, .fundoConteudo {
 	-fx-background-image: url("../img/fundo.jpg");
-	-fx-background-size: 100% 100%;
+	-fx-background-size: cover;
+	-fx-background-position: center center;
+	-fx-background-repeat: no-repeat;
 }
 
 #idAnchorMenu {
 	-fx-background-color: #F0F8FF;
+	-fx-padding: 10px 20px 10px 20px;
+	-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 8, 0.1, 0, 2);
 }
 
 #idAnchorMenu .button {
 	-fx-background-color: #00BFFF;
 	-fx-text-fill: white;
 	-fx-font-weight: bold;
+	-fx-padding: 7px 14px 7px 14px;
+	-fx-background-radius: 4px;
+	-fx-cursor: hand;
+}
+
+#idAnchorMenu .button:hover {
+	-fx-background-color: #00A3D9;
+}
+
+#idAnchorMenu #btnRemover {
+	-fx-background-color: #DC143C;
+}
+
+#idAnchorMenu #btnRemover:hover {
+	-fx-background-color: #B01030;
+}
+
+.botaoPrimario {
+	-fx-background-color: #00BFFF;
+	-fx-text-fill: white;
+	-fx-font-weight: bold;
+	-fx-padding: 8px 18px 8px 18px;
+	-fx-background-radius: 4px;
+	-fx-cursor: hand;
+}
+
+.botaoPrimario:hover {
+	-fx-background-color: #00A3D9;
+}
+
+.botaoPerigo {
+	-fx-background-color: #DC143C;
+	-fx-text-fill: white;
+	-fx-font-weight: bold;
+	-fx-padding: 8px 18px 8px 18px;
+	-fx-background-radius: 4px;
+	-fx-cursor: hand;
+}
+
+.botaoPerigo:hover {
+	-fx-background-color: #B01030;
+}
+
+.botaoPaginacao {
+	-fx-background-color: #E8F4FA;
+	-fx-text-fill: #004C66;
+	-fx-font-weight: bold;
+	-fx-padding: 5px 11px 5px 11px;
+	-fx-border-color: #B0D8E8;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-cursor: hand;
+}
+
+.botaoPaginacao:hover {
+	-fx-background-color: #D2ECF7;
+}
+
+#btnLimpar, #btnRemover {
+	-fx-background-color: #DC143C;
+	-fx-text-fill: white;
+	-fx-font-weight: bold;
+}
+
+#btnLimpar:hover, #btnRemover:hover {
+	-fx-background-color: #B01030;
 }
 
 #btnSalvar {
@@ -19,51 +94,207 @@
 	-fx-font-weight: bold;
 }
 
-#btnLimpar {
-	-fx-background-color: #DC143C;
+#btnSalvar:hover {
+	-fx-background-color: #00A3D9;
+}
+
+#btnVoltar {
+	-fx-background-color: #00BFFF;
+	-fx-text-fill: black;
+	-fx-font-weight: bold;
+}
+
+#btnVoltar:hover {
+	-fx-background-color: #00A3D9;
+}
+
+#confirmarFornecedor {
+	-fx-background-color: #00BFFF;
 	-fx-text-fill: white;
 	-fx-font-weight: bold;
 }
 
-.txtCalculo {
-	-fx-background-color: #98F5FF;
-	-fx-color: red;
-	-fx-font-weight: bold;
+#confirmarFornecedor:hover {
+	-fx-background-color: #00A3D9;
 }
 
-#labelNomePage {
-	-fx-label-padding: 5px;
+#labelNomePage, .tituloPagina {
+	-fx-font-family: "Calibri";
+	-fx-font-size: 24px;
 	-fx-font-weight: bold;
+	-fx-font-style: italic;
+	-fx-text-fill: #1B3A4B;
+	-fx-label-padding: 4px 8px 4px 8px;
+}
+
+#labelNomePage.tituloListagem, .tituloListagem {
+	-fx-font-family: "Segoe UI Black";
+	-fx-font-size: 22px;
+	-fx-font-style: normal;
+	-fx-text-fill: #1B3A4B;
+	-fx-label-padding: 4px 8px 4px 8px;
 }
 
 .label {
 	-fx-font-weight: bold;
 }
 
-#anchor_Login {
-	-fx-background-color: #fff;
+.rotuloCampo {
+	-fx-text-fill: #243B4A;
+	-fx-font-weight: bold;
 }
 
-#btnVoltar {
-	-fx-background-color: #00BFFF;
+.tituloSecao {
+	-fx-font-size: 15px;
+	-fx-font-weight: bold;
+	-fx-text-fill: #1B3A4B;
+	-fx-padding: 4px 0 0 0;
+}
+
+#labelMensagem {
+	-fx-font-weight: bold;
+	-fx-text-fill: #1B3A4B;
+	-fx-padding: 4px 8px 4px 8px;
+}
+
+.cardLogin, .cardForm {
+	-fx-background-color: rgba(255, 255, 255, 0.97);
+	-fx-background-radius: 12px;
+	-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.32), 20, 0.18, 0, 8);
+}
+
+.campoSelecao {
+	-fx-background-color: white;
+	-fx-border-color: #B8C4CC;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-padding: 7px 10px 7px 10px;
+	-fx-text-fill: #243B4A;
+}
+
+.imagemContainer {
+	-fx-background-color: rgba(255, 255, 255, 0.72);
+	-fx-border-color: #B8C4CC;
+	-fx-border-radius: 6px;
+	-fx-background-radius: 6px;
+	-fx-padding: 8px;
+}
+
+.text-field, .password-field {
+	-fx-background-color: white;
+	-fx-border-color: #B8C4CC;
+	-fx-border-radius: 4px;
+	-fx-background-radius: 4px;
+	-fx-padding: 7px 10px 7px 10px;
+	-fx-font-size: 13px;
+}
+
+.text-field:focused, .password-field:focused {
+	-fx-border-color: #00A3D9;
+	-fx-effect: dropshadow(gaussian, rgba(0, 163, 217, 0.25), 6, 0.1, 0, 0);
+}
+
+.txtCalculo {
+	-fx-background-color: #98F5FF;
 	-fx-text-fill: black;
-	-fx-font-weight: bold;	
+	-fx-font-weight: bold;
+	-fx-alignment: center;
 }
 
+.barraRodape {
+	-fx-background-color: #F7FBFD;
+	-fx-padding: 10px 20px 10px 20px;
+	-fx-border-color: #D7E6EE;
+	-fx-border-width: 1px 0 0 0;
+}
 
+.scrollTransparent, .scrollTransparent > .viewport {
+	-fx-background-color: transparent;
+}
 
+.scrollTransparent {
+	-fx-background: transparent;
+	-fx-padding: 0;
+}
 
+.table-view {
+	-fx-background-color: white;
+	-fx-table-cell-border-color: #E3EDF2;
+}
 
+.table-view .column-header-background {
+	-fx-background-color: #E6F3FA;
+}
 
+.table-view .column-header, .table-view .filler {
+	-fx-background-color: transparent;
+}
 
+.table-view .column-header .label {
+	-fx-font-weight: bold;
+	-fx-text-fill: #1B3A4B;
+}
 
+.table-row-cell {
+	-fx-cell-size: 32px;
+}
 
+.table-cell {
+	-fx-padding: 0px 8px 0px 8px;
+	-fx-alignment: CENTER_LEFT;
+}
 
+.table-row-cell:selected {
+	-fx-background-color: #BDE8FA;
+	-fx-text-fill: #1B3A4B;
+}
 
+.list-view {
+	-fx-background-color: white;
+	-fx-border-color: #D7E6EE;
+}
 
+.list-cell {
+	-fx-cell-size: 34px;
+	-fx-padding: 0px 12px 0px 12px;
+}
 
+.list-cell:filled:hover {
+	-fx-background-color: #EAF7FE;
+}
 
+.list-cell:selected {
+	-fx-background-color: #BDE8FA;
+	-fx-text-fill: #1B3A4B;
+}
 
+.tab-pane {
+	-fx-background-color: transparent;
+}
 
+.tab-pane .tab-header-background {
+	-fx-background-color: rgba(240, 248, 255, 0.88);
+}
 
+.tab-pane .tab-header-area {
+	-fx-padding: 6px 10px 0px 10px;
+}
 
+.tab-pane .tab {
+	-fx-background-color: #D7E6EE;
+	-fx-background-radius: 5px 5px 0px 0px;
+	-fx-padding: 4px 14px 4px 14px;
+}
+
+.tab-pane .tab:hover {
+	-fx-background-color: #C3DDEA;
+}
+
+.tab-pane .tab:selected {
+	-fx-background-color: rgba(255, 255, 255, 0.96);
+}
+
+.tab-pane .tab .tab-label {
+	-fx-font-weight: bold;
+	-fx-text-fill: #1B3A4B;
+}

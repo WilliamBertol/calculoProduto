@@ -32,4 +32,18 @@ public class AutenticacaoEAO {
 		
 		return autenticacao;
 	}
+
+	public Autenticacao findall() {
+		Main main = new Main();
+		Session session = main.getSession();
+
+		session.beginTransaction();
+		Query q = session.createQuery("from Autenticacao");
+
+		Autenticacao autenticacao = (Autenticacao) q.uniqueResult();
+		session.getTransaction().commit();
+		session.close();
+
+		return autenticacao;
+	}
 }

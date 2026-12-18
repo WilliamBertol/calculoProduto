@@ -21,7 +21,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
+import javafx.application.Platform;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -76,6 +80,12 @@ public class ListagemProdutoController implements Initializable {
 	private TableColumn<ProdutoTableView, SimpleDoubleProperty> clmPorcentagem;
 	@FXML 
 	private Button btnRemover;
+	@FXML
+	private Label labelTitulo;
+	@FXML
+	private HBox menuEsquerdo;
+	@FXML
+	private HBox menuDireito;
 	
 	private ListagemProdutoService service = new ListagemProdutoService();
 			
@@ -83,9 +93,13 @@ public class ListagemProdutoController implements Initializable {
 	public void initialize(URL arg0, ResourceBundle arg1) {
 		
 		iniciarListagem();
+		listProduto.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		btnEditar.disableProperty().bind(listProduto.getSelectionModel().selectedItemProperty().isNull());
+		btnRemover.disableProperty().bind(listProduto.getSelectionModel().selectedItemProperty().isNull());
 		pageNumeroPagina.setText(String.valueOf(1));
 		pageQuantidadePorPagina.setText(String.valueOf(20));
 		buscarProdutoPaginado();
+		configurarTituloCentralizado();
 	}
 	
 	@FXML
@@ -232,6 +246,82 @@ public class ListagemProdutoController implements Initializable {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+	}
+
+	private boolean ajusteTituloAgendado;
+	private int tentativasAjusteTitulo;
+
+	private void agendarAjusteTitulo() {
+		if (ajusteTituloAgendado) {
+			return;
+		}
+		ajusteTituloAgendado = true;
+		Platform.runLater(() -> {
+			ajusteTituloAgendado = false;
+			ajustarTituloCentralizado();
+		});
+	}
+
+	private void configurarTituloCentralizado() {
+		if (labelTitulo == null || menuEsquerdo == null || !(labelTitulo.getParent() instanceof StackPane)) {
+			return;
+		}
+		StackPane container = (StackPane) labelTitulo.getParent();
+		container.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		labelTitulo.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		menuEsquerdo.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		if (menuDireito != null) {
+			menuDireito.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		}
+		agendarAjusteTitulo();
+	}
+
+	private void ajustarTituloCentralizado() {
+		if (labelTitulo == null || menuEsquerdo == null || !(labelTitulo.getParent() instanceof StackPane)) {
+			return;
+		}
+		StackPane container = (StackPane) labelTitulo.getParent();
+		double largura = container.getWidth();
+		double tituloLargura = labelTitulo.prefWidth(-1);
+		if (largura <= 0 || tituloLargura <= 0 || menuEsquerdo.getWidth() <= 0) {
+			if (container.getScene() != null && tentativasAjusteTitulo < 5) {
+				tentativasAjusteTitulo++;
+				agendarAjusteTitulo();
+			}
+			return;
+		}
+		double margem = 12.0;
+		javafx.scene.Node ultimoEsquerdo = menuEsquerdo.getChildren().get(menuEsquerdo.getChildren().size() - 1);
+		double esquerdaFim = container.sceneToLocal(ultimoEsquerdo.localToScene(ultimoEsquerdo.getBoundsInLocal())).getMaxX();
+		double direitaInicio = largura;
+		if (menuDireito != null && !menuDireito.getChildren().isEmpty()) {
+			if (menuDireito.getWidth() <= 0) {
+				if (tentativasAjusteTitulo < 5) {
+					tentativasAjusteTitulo++;
+					agendarAjusteTitulo();
+				}
+				return;
+			}
+			javafx.scene.Node primeiroDireito = menuDireito.getChildren().get(0);
+			direitaInicio = container.sceneToLocal(primeiroDireito.localToScene(primeiroDireito.getBoundsInLocal())).getMinX();
+			if (direitaInicio <= esquerdaFim) {
+				if (tentativasAjusteTitulo < 5) {
+					tentativasAjusteTitulo++;
+					agendarAjusteTitulo();
+				}
+				return;
+			}
+		}
+		tentativasAjusteTitulo = 0;
+		double posicaoIdeal = (largura - tituloLargura) / 2.0;
+		double posicao = posicaoIdeal;
+		if (posicao < esquerdaFim + margem) {
+			posicao = esquerdaFim + margem;
+		}
+		if (posicao + tituloLargura > direitaInicio - margem) {
+			posicao = Math.max(esquerdaFim + margem, direitaInicio - margem - tituloLargura);
+		}
+		labelTitulo.setTranslateX(posicao - posicaoIdeal);
 	}
 
 	private void iniciarListagem() {

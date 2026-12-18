@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
 <AnchorPane prefHeight="668.0" prefWidth="1350.0" stylesheets="@../styles/Styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.calculoproduto.views.alterarsenha.AlterarSenhaController">
    <children>
-      <AnchorPane fx:id="idAnchorConteudo" prefHeight="668.0" prefWidth="1350.0" styleClass="../styles/Styles.css" stylesheets="@../styles/Styles.css">
+      <StackPane styleClass="fundoConteudo" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <Label layoutX="555.0" layoutY="213.0" text="Informe a senha antiga: ">
-               <font>
-                  <Font name="Verdana" size="13.0" />
-               </font></Label>
-            <Label layoutX="555.0" layoutY="282.0" text="Informe a nova senha: ">
-               <font>
-                  <Font name="Verdana" size="13.0" />
-               </font></Label>
-            <Label layoutX="555.0" layoutY="349.0" text="Confirme a nova senha: ">
-               <font>
-                  <Font name="Verdana" size="13.0" />
-               </font></Label>
-            <PasswordField fx:id="txtSenhaAntiga" layoutX="555.0" layoutY="230.0" prefHeight="25.0" prefWidth="240.0" />
-            <PasswordField fx:id="txtNovaSenha" layoutX="555.0" layoutY="299.0" prefHeight="25.0" prefWidth="240.0" />
-            <PasswordField fx:id="txtConfirmarNovaSenha" layoutX="555.0" layoutY="366.0" prefHeight="25.0" prefWidth="240.0" />
-            <Button fx:id="btnSalvar" layoutX="649.0" layoutY="411.0" mnemonicParsing="false" onAction="#salvar" text="Salvar" />
-            <Label fx:id="labelMensagem" layoutX="172.0" layoutY="135.0" prefHeight="25.0" prefWidth="1045.0" textAlignment="CENTER">
-               <font>
-                  <Font name="Verdana" size="20.0" />
-               </font>
-            </Label>
-            <Button fx:id="btnVoltar" layoutX="403.0" layoutY="411.0" mnemonicParsing="false" onAction="#redirecionarListagemProduto" text="Voltar" />
-            <Label fx:id="labelNomePage" layoutX="503.0" layoutY="26.0" prefHeight="39.0" prefWidth="344.0" text="Alterar a Senha do Sistema">
-               <font>
-                  <Font name="Calibri Bold Italic" size="28.0" />
-               </font>
-            </Label>
+            <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="560.0" prefWidth="500.0" spacing="12.0" styleClass="cardForm" StackPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="30.0" left="32.0" right="32.0" top="30.0" />
+               </padding>
+               <children>
+                  <Label fx:id="labelNomePage" alignment="CENTER" maxWidth="1.7976931348623157E308" text="Alterar a Senha do Sistema" textAlignment="CENTER" wrapText="true" styleClass="tituloListagem" />
+                  <Label fx:id="labelMensagem" alignment="CENTER" minHeight="36.0" maxWidth="1.7976931348623157E308" textAlignment="CENTER" wrapText="true" />
+                  <Label text="Informe a senha antiga:" styleClass="rotuloCampo" />
+                  <PasswordField fx:id="txtSenhaAntiga" maxWidth="1.7976931348623157E308" promptText="Senha antiga" />
+                  <Label text="Informe a nova senha:" styleClass="rotuloCampo" />
+                  <PasswordField fx:id="txtNovaSenha" maxWidth="1.7976931348623157E308" promptText="Nova senha" />
+                  <Label text="Confirme a nova senha:" styleClass="rotuloCampo" />
+                  <PasswordField fx:id="txtConfirmarNovaSenha" maxWidth="1.7976931348623157E308" promptText="Confirmar nova senha" />
+                  <HBox alignment="CENTER" spacing="14.0">
+                     <padding>
+                        <Insets top="8.0" />
+                     </padding>
+                     <children>
+                        <Button fx:id="btnSalvar" mnemonicParsing="false" onAction="#salvar" styleClass="botaoPrimario" text="Salvar" />
+                        <Button fx:id="btnVoltar" mnemonicParsing="false" onAction="#redirecionarListagemProduto" text="Voltar" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
          </children>
-      </AnchorPane>
+      </StackPane>
    </children>
 </AnchorPane>

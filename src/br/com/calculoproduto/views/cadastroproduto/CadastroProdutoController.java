@@ -25,6 +25,7 @@ import br.com.calculoproduto.service.CalculoProdutoService;
 import br.com.calculoproduto.service.ImagemProdutoService;
 import br.com.calculoproduto.service.ProdutoService;
 import br.com.calculoproduto.util.ObjectUtil;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleLongProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -41,6 +42,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
@@ -130,6 +132,8 @@ public class CadastroProdutoController implements Initializable {
 
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
+		configurarImagensResponsivas();
+		configurarCalculoAoPerderFoco();
 		Main.addOnChengeScreenListener(new OnChangeScreen() {
 			
 			@Override
@@ -138,6 +142,39 @@ public class CadastroProdutoController implements Initializable {
 				popularTelaEditar(userData, nomeTela, nomeParametro);
 			}
 		});
+	}
+	
+	private void configurarCalculoAoPerderFoco() {
+		configurarCalculoAoPerderFoco(teor);
+		configurarCalculoAoPerderFoco(kilo);
+		configurarCalculoAoPerderFoco(custoBanho);
+		configurarCalculoAoPerderFoco(pesoMetal);
+		configurarCalculoAoPerderFoco(peso);
+		configurarCalculoAoPerderFoco(acessorios);
+		configurarCalculoAoPerderFoco(solta);
+		configurarCalculoAoPerderFoco(custoJA);
+	}
+
+	private void configurarCalculoAoPerderFoco(TextField campo) {
+		campo.focusedProperty().addListener((observable, tinhaFoco, temFoco) -> {
+			if (tinhaFoco && !temFoco) {
+				calculoProduto();
+			}
+		});
+	}
+
+	private void configurarImagensResponsivas() {
+		configurarImagemResponsiva(img1);
+		configurarImagemResponsiva(img2);
+		configurarImagemResponsiva(img3);
+	}
+	
+	private void configurarImagemResponsiva(ImageView imageView) {
+		if (imageView != null && imageView.getParent() instanceof Region) {
+			Region container = (Region) imageView.getParent();
+			imageView.fitWidthProperty().bind(Bindings.max(0, container.widthProperty().subtract(24)));
+			imageView.fitHeightProperty().bind(Bindings.max(0, container.heightProperty().subtract(24)));
+		}
 	}
 	
 	@FXML 

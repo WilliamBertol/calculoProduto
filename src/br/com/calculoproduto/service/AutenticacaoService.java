@@ -21,7 +21,8 @@ public class AutenticacaoService {
 		    String senhaCriptografada = hexStringSenhaAdminNova.toString();
 			
 			Autenticacao autenticacao = eao.findBySenha(senhaCriptografada);
-			
+			Autenticacao findall = eao.findall();
+
 			if (autenticacao != null) {
 				return true;
 			}

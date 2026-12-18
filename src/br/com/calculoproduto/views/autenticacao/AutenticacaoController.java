@@ -9,6 +9,7 @@ import br.com.calculoproduto.Main;
 import br.com.calculoproduto.ScreensSystem;
 import br.com.calculoproduto.service.AutenticacaoService;
 import br.com.calculoproduto.util.ObjectUtil;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -34,7 +35,7 @@ public class AutenticacaoController implements Initializable {
 
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
-		
+		Platform.runLater(() -> txtSenha.requestFocus());
 	}
 	
 	@FXML

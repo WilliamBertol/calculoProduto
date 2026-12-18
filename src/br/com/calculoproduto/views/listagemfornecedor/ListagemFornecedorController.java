@@ -20,7 +20,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Scene;
+import javafx.application.Platform;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -38,6 +42,10 @@ public class ListagemFornecedorController implements Initializable {
 	Button btnVoltar;
 	@FXML 
 	Button btnRemover;
+	@FXML
+	Label labelTitulo;
+	@FXML
+	HBox menuEsquerdo;
 	@FXML 
 	TableView<FornecedorTableView> listFornecedor = new TableView<>();
 	@FXML 
@@ -68,9 +76,13 @@ public class ListagemFornecedorController implements Initializable {
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
 		iniciarListagem();
+		listFornecedor.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+		btnEditar.disableProperty().bind(listFornecedor.getSelectionModel().selectedItemProperty().isNull());
+		btnRemover.disableProperty().bind(listFornecedor.getSelectionModel().selectedItemProperty().isNull());
 		pageNumeroPagina.setText(String.valueOf(1));
 		pageQuantidadePorPagina.setText(String.valueOf(20));
 		buscarFornecedorPaginado();
+		configurarTituloCentralizado();
 	}
 	
 	@FXML 
@@ -188,6 +200,60 @@ public class ListagemFornecedorController implements Initializable {
 		}
 		
 		return null;
+	}
+
+	private boolean ajusteTituloAgendado;
+	private int tentativasAjusteTitulo;
+
+	private void agendarAjusteTitulo() {
+		if (ajusteTituloAgendado) {
+			return;
+		}
+		ajusteTituloAgendado = true;
+		Platform.runLater(() -> {
+			ajusteTituloAgendado = false;
+			ajustarTituloCentralizado();
+		});
+	}
+
+	private void configurarTituloCentralizado() {
+		if (labelTitulo == null || menuEsquerdo == null || !(labelTitulo.getParent() instanceof StackPane)) {
+			return;
+		}
+		StackPane container = (StackPane) labelTitulo.getParent();
+		container.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		labelTitulo.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		menuEsquerdo.widthProperty().addListener((obs, oldV, newV) -> agendarAjusteTitulo());
+		agendarAjusteTitulo();
+	}
+
+	private void ajustarTituloCentralizado() {
+		if (labelTitulo == null || menuEsquerdo == null || !(labelTitulo.getParent() instanceof StackPane)) {
+			return;
+		}
+		StackPane container = (StackPane) labelTitulo.getParent();
+		double largura = container.getWidth();
+		double tituloLargura = labelTitulo.prefWidth(-1);
+		if (largura <= 0 || tituloLargura <= 0 || menuEsquerdo.getWidth() <= 0) {
+			if (container.getScene() != null && tentativasAjusteTitulo < 5) {
+				tentativasAjusteTitulo++;
+				agendarAjusteTitulo();
+			}
+			return;
+		}
+		double margem = 12.0;
+		javafx.scene.Node ultimoEsquerdo = menuEsquerdo.getChildren().get(menuEsquerdo.getChildren().size() - 1);
+		double esquerdaFim = container.sceneToLocal(ultimoEsquerdo.localToScene(ultimoEsquerdo.getBoundsInLocal())).getMaxX();
+		tentativasAjusteTitulo = 0;
+		double posicaoIdeal = (largura - tituloLargura) / 2.0;
+		double posicao = posicaoIdeal;
+		if (posicao < esquerdaFim + margem) {
+			posicao = esquerdaFim + margem;
+		}
+		if (posicao + tituloLargura > largura - margem) {
+			posicao = Math.max(esquerdaFim + margem, largura - margem - tituloLargura);
+		}
+		labelTitulo.setTranslateX(posicao - posicaoIdeal);
 	}
 
 	private void iniciarListagem() {
